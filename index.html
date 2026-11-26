@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيّن — العرض التفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: calm, clear, trustworthy — Bayyin's own brand
+   IDEA: a contract paper that becomes a clear answer
+   PICTURE: the app itself, phone-width, with paper sheets and terracotta folds
+   COLOUR and TYPE: beige ground, dark brown ink, terracotta for conflicts, blue for original text, butter for dates; Amiri headings, Readex Pro text
+   LAYOUT: one mobile column; on wide screens the phone column sits centered */
+:root{color-scheme:light;--bg:#F3E9D7;--card:#FBF6EC;--ink:#3B2A20;--mid:#6B5444;--blue:#BBD3E0;--butter:#FFEDCA;--terra:#C0583F;--terraL:#F6DDD4;--line:rgba(59,42,32,.16)}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#E7DAC3;color:var(--ink);font:16px/1.6 'Readex Pro',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:0 0 60px rgba(59,42,32,.12)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer}
+.brand svg{display:block}
+.hdr-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:600;border:0;cursor:pointer}
+.link{background:none;border:0;padding:6px 0;color:var(--terra);font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+main{padding:22px 20px 40px}
+h1,h2{font-family:'Amiri',serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:38px}h2{font-size:28px}h3{font-size:19px;margin:0;font-weight:600}
+p{margin:0}.mut{color:var(--mid)}.sm{font-size:13.5px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.eyebrow{color:var(--terra);font-size:13.5px;font-weight:500}
+.rule{display:flex;flex-direction:column;gap:5px;margin-top:6px}.rule i{display:block;height:2px;border-radius:2px;background:var(--line);width:90px}.rule i+i{background:var(--terra);width:32px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--card);font-weight:500;cursor:pointer;width:100%;transition:transform .15s}
+.btn:active{transform:scale(.98)}.btn.sec{background:transparent;color:var(--ink)}.btn.danger{background:var(--terra);border-color:var(--terra)}
+.btn:disabled{opacity:.35;cursor:not-allowed}.btn.sm{min-height:40px;width:auto;padding:6px 16px;font-size:14px}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.card{background:var(--card);border-radius:18px;padding:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--bg);white-space:nowrap}
+.chip::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--d,var(--ink));opacity:var(--o,1)}
+.chip.c{background:var(--terraL);--d:var(--terra)}.chip.n{--d:var(--ink)}.chip.u{--d:var(--mid);--o:.5}.chip.dt{background:var(--butter);--d:var(--mid)}.chip.plain::after{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-paper{position:relative;background:var(--card);border-radius:6px;padding:28px 22px 18px;box-shadow:0 16px 36px rgba(59,42,32,.14);transform:rotate(1.5deg);margin:6px 6px 0}
+.sheet-paper::before,.fold::before{content:"";position:absolute;top:0;left:0;width:34px;height:34px;background:linear-gradient(135deg,var(--terra) 50%,transparent 50%);border-bottom-right-radius:6px}
+.contract{font-family:'Amiri',serif;font-size:15.5px;line-height:1.9}
+.contract b{font-weight:700}.hl{background:var(--terraL);border-radius:4px;padding:0 3px}
+.callout{position:relative;margin:-26px 30px 0 -4px;background:var(--card);border:1.5px solid var(--terraL);border-radius:14px;padding:14px 16px;box-shadow:0 12px 28px rgba(59,42,32,.14);transform:rotate(-1deg)}
+.dark{background:var(--ink);color:var(--card);margin:0 -20px;padding:30px 20px}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{position:relative;background:var(--card);color:var(--ink);border-radius:4px;padding:26px 20px 18px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.step:nth-child(odd){transform:rotate(-1deg)}.step:nth-child(even){transform:rotate(1deg)}
+.step .n{font-family:'Amiri',serif;font-size:46px;line-height:1;color:var(--terra)}
+.feat{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start}
+.badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg);grid-row:span 2}
+.list-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.list-row::before{content:"";width:14px;height:2px;background:var(--terra);flex:none}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:500}
+.input{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--mid);border-radius:12px;padding:0 14px;min-height:50px}
+.input input{flex:1;border:0;background:none;font-size:16px;padding:12px 0;outline:none}
+.input:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(59,42,32,.12)}
+.err{color:var(--terra);font-size:13.5px;min-height:0}
+.drop{border:1.5px dashed var(--mid);border-radius:18px;background:var(--card);padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.drop.over{background:var(--butter)}
+.file{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--blue);border-radius:14px;padding:12px 14px}
+.errbox{display:flex;gap:12px;align-items:flex-start;background:var(--terraL);border-inline-start:4px solid var(--terra);border-radius:14px;padding:14px}
+.dot-x{width:32px;height:32px;border-radius:50%;background:var(--terra);display:grid;place-items:center;flex:none}
+.bar{height:8px;border-radius:4px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);margin-inline-start:0;transition:width .5s}
+.st{display:flex;align-items:center;gap:12px;padding:6px 0}.st .s{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;transition:.3s}
+.st.done .s{background:var(--ink);border-color:var(--ink)}.st.act .s{background:var(--blue);border-color:var(--blue)}.st.wait{opacity:.5}
+.st.act .s svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.notice{display:flex;gap:8px;align-items:flex-start;background:var(--card);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--mid)}
+.guest{background:var(--ink);color:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.guest .btn{min-height:42px;font-size:14px}.guest .btn.sec{border-color:var(--card);color:var(--card)}.guest .btn.light{background:var(--card);color:var(--ink);border-color:var(--card)}
+.sum{background:var(--ink);color:var(--card)}.sum p{color:var(--butter)}.sum .chip{color:var(--ink)}
+.date{display:flex;align-items:center;gap:12px;background:var(--butter);border-radius:14px;padding:12px 14px}
+.date .ic{width:40px;height:40px;border-radius:10px;background:var(--card);display:grid;place-items:center;flex:none}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kv{background:var(--bg);border-radius:14px;padding:12px 14px}.kv b{display:block;font-size:17px;font-weight:600}.kv.c{background:var(--terraL)}
+.kv .l{font-size:13px;color:var(--mid);display:flex;align-items:center;gap:6px}.kv .l i{width:7px;height:7px;border-radius:50%;background:var(--d)}
+.res{position:relative;overflow:hidden;background:var(--card);border-radius:18px;padding:22px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.res::before{content:"";position:absolute;top:0;inset-inline:0;height:6px;background:var(--a)}.res.c{border:1.5px solid var(--terra)}
+.res .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mid)}
+.seg{display:flex;background:var(--card);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.filters button{border:0;cursor:pointer;min-height:36px}.filters button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.clause{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}.clause.c{border:1.5px solid var(--terra)}
+.clause .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.reason{background:var(--terraL);border-inline-start:4px solid var(--terra);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.reason.u{background:var(--bg);border-color:var(--mid)}
+.orig{background:var(--blue);border-radius:12px;padding:12px 14px}.orig p{font-family:'Amiri',serif;font-size:16.5px;line-height:1.9}
+.toggle{display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;font-weight:500;cursor:pointer;min-height:40px}
+.toggle svg{transition:transform .25s}.toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.ccard{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ccard .top{display:flex;align-items:center;gap:12px}.ccard .bot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.trash{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer}
+.empty{background:var(--card);border-radius:20px;padding:40px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.scrim{position:fixed;inset:0;background:rgba(59,42,32,.45);z-index:40;display:none}
+.scrim.on{display:block;animation:fade .2s}
+.sheet{position:fixed;inset-inline:0;bottom:0;margin:0 auto;max-width:430px;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px 26px;z-index:50;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .3s ease-out;display:flex;flex-direction:column;gap:12px}
+.sheet.on{transform:none}.handle{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 4px}
+.dialog{position:fixed;inset:0;margin:auto;width:min(340px,calc(100% - 40px));height:fit-content;background:var(--bg);border-radius:20px;padding:26px 22px 20px;z-index:50;display:none;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.dialog.on{display:flex;animation:pop .2s}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:max(0px,calc(50% - 215px));width:min(300px,80vw);background:var(--bg);z-index:50;padding:20px;transform:translateX(110%);transition:transform .3s;display:flex;flex-direction:column;gap:6px}
+.drawer.on{transform:none}.drawer button{text-align:start;background:none;border:0;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin:0 auto;width:fit-content;max-width:calc(100% - 40px);background:var(--ink);color:var(--card);border-radius:12px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:60;transform:translateY(150%);transition:transform .3s;font-size:14px}
+.toast.on{transform:none}.toast button{background:none;border:0;color:var(--butter);text-decoration:underline;cursor:pointer;font-weight:500}
+footer{padding:18px 20px;background:var(--card);text-align:center;font-size:13px;color:var(--mid)}
+.demo-tag{font-size:12.5px;color:var(--mid);text-align:center}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.95)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+.view{animation:enter .25s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <button class="brand" id="brand" aria-label="بيّن، الصفحة الرئيسية">
+    <svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#3B2A20"/><path d="M709 320 688 315 667 362 641 399 621 408 599 406 586 388 589 358 595 332 575 327 545 381 499 437 466 444 450 428 457 384 469 346 448 338 408 404 390 463 390 489 409 521 432 531 474 526 513 502 536 477 559 500 592 506 625 493 659 459 686 411 706 354Z" fill="#C0583F"/><rect x="160" y="649" width="703" height="61" rx="30" fill="#F3E9D7"/></svg>
+    <span style="font-family:Amiri,serif;font-size:26px;font-weight:700;line-height:1">بيّن</span>
+  </button>
+  <div class="hdr-actions" id="hdrActions"></div>
+</header>
+<main id="view"></main>
+<footer>بيّن أداة للتوضيح فقط، ونتائجه وتنبيهاته ليست استشارة قانونية.</footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل التنبيه"></div>
+<div class="dialog" id="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle"></div>
+<nav class="drawer" id="drawer" aria-label="القائمة"></nav>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" hidden>تراجع</button></div>
+<script>
+{
+const I={
+ chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+ menu:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+ file:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></svg>',
+ up:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
+ cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+ scale:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+ x:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+ trash:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+ check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ load:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B2A20" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg>',
+ info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:3px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+ eye:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B5444" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CL=[
+ {n:'البند الأول',t:'الوظيفة ومكان العمل',s:'تعمل لدى الشركة بوظيفة محلل بيانات في مدينة الرياض.',o:'يعمل الطرف الثاني لدى الطرف الأول بوظيفة «محلل بيانات» في مدينة الرياض.'},
+ {n:'البند الثاني',t:'مدة العقد',s:'عقدك محدد المدة لسنتين، ويبدأ من 14 نوفمبر 2026.',o:'مدة هذا العقد سنتان ميلاديتان، تبدأ من تاريخ 14/11/2026م.',d:'ينتهي العقد في 14 نوفمبر 2028'},
+ {n:'البند الثالث',t:'فترة التجربة',s:'أول 90 يومًا من عملك فترة تجربة، تبدأ من تاريخ مباشرتك العمل.',o:'يخضع الطرف الثاني لفترة تجربة مدتها تسعون يومًا، تبدأ من تاريخ مباشرته العمل.',st:'n',d:'تنتهي فترة التجربة في 12 فبراير 2027'},
+ {n:'البند الرابع',t:'الأجر',s:'راتبك الشهري 9,000 ريال، ويُصرف في نهاية كل شهر ميلادي.',o:'يتقاضى الطرف الثاني أجرًا شهريًا قدره تسعة آلاف ريال سعودي، يُصرف في نهاية كل شهر ميلادي.'},
+ {n:'البند الخامس',t:'الإجازة السنوية',s:'تستحق 15 يومًا إجازة مدفوعة الأجر كل سنة، وتحدد الشركة موعدها حسب ظروف العمل.',o:'يستحق الطرف الثاني إجازة سنوية مدتها خمسة عشر يومًا مدفوعة الأجر عن كل سنة من سنوات الخدمة، ويحدد الطرف الأول موعدها وفقًا لظروف العمل ومقتضياته.',st:'c',r:'نظام العمل يمنحك 21 يومًا على الأقل، وتصبح 30 يومًا بعد خمس سنوات متصلة لدى صاحب العمل نفسه.',a:'المادة 109 من نظام العمل'},
+ {n:'البند السادس',t:'ساعات العمل',s:'ذُكر في العقد أن ساعات العمل 8 ساعات يوميًا في موضع، و9 ساعات في موضع آخر.',o:'تكون ساعات العمل ثماني ساعات يوميًا... (البند 6/1)، ويلتزم الطرف الثاني بالعمل تسع ساعات يوميًا خلال أيام العمل الرسمية (البند 6/3).',st:'u',r:'ذكر العقد قيمتين مختلفتين، فلا يمكن مقارنتها بالحد الأقصى في النظام (8 ساعات يوميًا أو 48 أسبوعيًا). راجع جهة العمل لتوضيح القيمة الصحيحة.',a:'المادة 98 من نظام العمل'},
+ {n:'البند السابع',t:'إنهاء العقد',s:'يحق لأي طرف إنهاء العقد بإشعار كتابي قبل 60 يومًا من تاريخ الإنهاء.',o:'يحق لأي من الطرفين إنهاء هذا العقد بموجب إشعار كتابي يُرسل إلى الطرف الآخر قبل ستين يومًا من التاريخ المحدد للإنهاء.'},
+ {n:'البند الثامن',t:'النظام المطبق',s:'يخضع عقدك لنظام العمل السعودي، وتنظر المحاكم العمالية في أي خلاف.',o:'يخضع هذا العقد لأحكام نظام العمل في المملكة العربية السعودية، وتختص المحاكم العمالية بالنظر في أي نزاع ينشأ عنه.'}
+];
+const SEED=[{id:1,t:'عقد عمل · محلل بيانات',d:'16 نوفمبر 2026',st:'c',dates:'تاريخان مهمان'},{id:2,t:'عقد عمل · مطوّر واجهات',d:'2 أكتوبر 2026',st:'n',dates:'تاريخ مهم'},{id:3,t:'عقد عمل · مساعد إداري',d:'18 أغسطس 2026',st:'u'}];
+const ST={c:['c','تعارض محتمل'],n:['n','لا يوجد تعارض'],u:['u','تعذّر التقييم']};
+const S={view:'home',user:null,file:null,guestResult:false,contracts:SEED.map(x=>({...x})),filter:'all',showAll:false,open:new Set(),after:null,lastDeleted:null,deleteId:null};
+const $=id=>document.getElementById(id);
+const V=$('view');let timers=[];
+function clearT(){timers.forEach(clearTimeout);timers=[];}
+function go(v,opts={}){clearT();S.view=v;Object.assign(S,opts);render();window.scrollTo({top:0});}
+function toast(msg,undo){$('toastMsg').textContent=msg;const u=$('toastUndo');u.hidden=!undo;u.onclick=()=>{undo();hideToast();};$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(hideToast,4000);}
+function hideToast(){$('toast').classList.remove('on');}
+function head(eb,title,sub){return `<div class="stack" style="gap:6px"><span class="eyebrow">${eb}</span><h2>${title}</h2><div class="rule" aria-hidden="true"><i></i><i></i></div>${sub?`<p class="mut sm">${sub}</p>`:''}</div>`;}
+function chip(st,label){return `<span class="chip ${st}">${label}</span>`;}
+function hdr(){const a=$('hdrActions');
+ a.innerHTML=(S.user?`<button class="avatar" data-go="mine" aria-label="عقودي">${esc(S.user.name[0])}</button>`:(S.view==='login'||S.view==='register'||S.view==='analyzing'?'':`<button class="link" data-go="login" style="text-decoration:none;color:var(--ink)">دخول</button>`))+`<button class="icon-btn" id="menuBtn" aria-label="القائمة">${I.menu}</button>`;}
+const R={};
+R.home=()=>`
+<section class="stack" style="gap:18px">
+ <div class="sheet-paper contract" aria-label="عقد عمل نموذجي">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px"><b style="font-size:22px">عقد عمل</b><span class="sm mut" style="font-family:'Readex Pro'">نموذج توضيحي</span></div>
+  <p><b>البند الأول:</b> يعمل الطرف الثاني بوظيفة «محلل بيانات» في مدينة الرياض.</p>
+  <p><b>البند الثاني:</b> يخضع الطرف الثاني لفترة تجربة مدتها تسعون يومًا.</p>
+  <p class="hl"><b>البند الثالث:</b> يستحق الطرف الثاني إجازة سنوية مدتها خمسة عشر يومًا مدفوعة الأجر.</p>
+ </div>
+ <div class="callout"><p class="sm"><b style="color:var(--terra)">ببساطة:</b> لك 15 يوم إجازة في السنة، وهذا أقل من الحد الأدنى في نظام العمل (21 يومًا).</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">${chip('c','تعارض محتمل')}<span class="sm mut">المادة 109</span></div></div>
+ <h1 style="margin-top:8px">افهم عقد عملك <span class="hl">بلغة واضحة</span></h1>
+ <p class="mut">ارفع عقد عملك بصيغة PDF، وبيّن يلخّصه ويبسّط بنوده، ويقارن أهم شروطه مع نظام العمل السعودي، ويحسب لك التواريخ المهمة.</p>
+ <button class="btn" data-go="upload">ابدأ تحليل العقد</button>
+ ${S.user?'':'<button class="btn sec" data-go="login">تسجيل الدخول لحفظ النتائج</button>'}
+ <p class="demo-tag">مجاني · بدون حساب · يُحذف الملف فور قراءته</p>
+</section>
+<section class="stack" style="margin-top:36px">${head('المزايا','ماذا يقدّم لك بيّن؟')}
+ ${[[I.file,'تبسيط البنود','يُشرح كل بند في العقد بلغة بسيطة، مع إمكانية الرجوع إلى نصه الأصلي.','var(--blue)'],[I.scale,'مقارنة مع نظام العمل','نقارن فترة التجربة والإجازة السنوية وساعات العمل مع النظام، ونوضح لك أي تعارض محتمل.','var(--terraL)'],[I.cal,'تواريخ مهمة','نحسب لك نهاية فترة التجربة وانتهاء العقد من تاريخ بدايته.','var(--butter)']].map(([ic,t,d,bg])=>`<div class="card feat"><h3>${t}</h3><span class="badge" style="background:${bg}">${ic}</span><p class="mut sm">${d}</p></div>`).join('')}
+</section>
+<section class="dark stack" style="margin-top:36px;gap:20px">
+ <div class="stack" style="gap:6px"><span class="eyebrow">كيف يعمل</span><h2>من الملف إلى الفهم في ثلاث خطوات</h2><div class="rule" aria-hidden="true"><i style="background:rgba(251,246,236,.35)"></i><i></i></div></div>
+ <div class="steps">${[['١','ارفع عقدك','ملف PDF نصي باللغة العربية، بعد حذف بياناتك الشخصية منه.'],['٢','نقرؤه ونبسّطه','يقسّم بيّن العقد إلى بنود، ويستخرج المعلومات الأساسية، ويفحص الشروط.'],['٣','اطّلع على النتائج','ملخص وتنبيهات وتواريخ مهمة في لوحة واحدة.']].map(([n,t,d])=>`<div class="step fold"><span class="n">${n}</span><h3>${t}</h3><p class="sm mut">${d}</p></div>`).join('')}</div>
+</section>
+<section class="stack" style="margin-top:36px">${head('الخصوصية','خصوصيتك أولًا')}
+ <div>${['يُحذف ملف PDF فور استخراج النص','يُرسل نص العقد فقط إلى خدمة الذكاء الاصطناعي','نتائج الزائر تُحذف عند انتهاء الجلسة','احذف اسمك ورقم هويتك واسم جهة العمل قبل الرفع'].map(x=>`<div class="list-row"><span>${x}</span></div>`).join('')}</div>
+</section>
+<section class="dark stack" style="margin:36px -20px -40px;text-align:center;align-items:center;gap:16px"><h2 style="font-size:32px">عقدك واضح، قرارك أوضح</h2><button class="btn" style="background:var(--card);color:var(--ink);border-color:var(--card)" data-go="upload">ابدأ تحليل العقد</button></section>`;
+R.upload=()=>`
+<section class="stack">
+ <h1 style="font-size:34px">تحليل عقد جديد</h1>
+ <p class="mut">ارفع عقد العمل بصيغة PDF، وسيعرض لك بيّن ملخصه وبنوده المبسطة ونتائج الفحص.</p>
+ <div class="card" style="display:flex;gap:12px;padding:14px 16px"><span style="flex:1"><b style="font-weight:600">لا يحتاج بيّن إلى بياناتك الشخصية، ويمكنك إخفاؤها قبل الرفع.</b><br><span class="sm mut">مثل الاسم، ورقم الهوية، واسم جهة العمل.</span></span></div>
+ <label class="drop" id="drop" for="fileIn">
+  <span class="badge" style="background:var(--bg);width:56px;height:56px">${I.up}</span>
+  <h3>اختر ملف العقد أو أفلته هنا</h3>
+  <span class="btn sec sm" style="pointer-events:none">اختر ملفًا</span>
+  <span class="sm mut">ملف PDF نصي باللغة العربية، وليس صورة ممسوحة ضوئيًا.</span>
+ </label>
+ <input type="file" id="fileIn" accept="application/pdf,.pdf" hidden>
+ ${S.uploadError?`<div class="errbox" role="alert"><span class="dot-x" style="color:var(--card)">${I.x}</span><div><b style="font-weight:600">تعذّر قراءة الملف</b><p class="sm">${esc(S.uploadError)}</p><p class="sm mut">حُذف الملف المرفوع ولم يُحفظ.</p></div></div>`:''}
+ ${S.file?`<div class="file"><span class="badge" style="background:var(--blue);grid-row:auto">${I.file}</span><span style="flex:1"><b style="font-weight:500;direction:ltr;unicode-bidi:plaintext;display:block">${esc(S.file.name)}</b><span class="sm mut">${esc(S.file.size)}</span></span><button class="icon-btn" id="rmFile" aria-label="إزالة الملف">${I.x}</button></div>`:''}
+ ${S.file?'':'<button class="link" id="useSample" style="align-self:flex-start">ما عندك عقد؟ استخدم العقد النموذجي</button>'}
+ <div class="notice">${I.info}<span>يُرسَل نص العقد فقط إلى خدمة ذكاء اصطناعي خارجية، ويُحذف الملف بعد قراءته.</span></div>
+ <button class="btn" id="start" ${S.file?'':'disabled'}>ابدأ التحليل</button>
+ ${S.user?'':'<p class="sm mut" style="text-align:center">أنت تستخدم بيّن كزائر، وستُحذف النتائج عند انتهاء الجلسة.</p>'}
+</section>`;
+const STEPS=['استخراج نص العقد','تقسيم البنود واستخراج المعلومات الأساسية','تبسيط البنود','فحص الشروط، وحساب التواريخ، وإعداد الملخص'];
+R.analyzing=()=>`
+<section class="stack" style="align-items:center;text-align:center;padding-top:20px;gap:18px">
+ <div class="sheet-paper" style="width:120px;height:140px;padding:0;background:var(--ink);display:grid;place-items:center;transform:rotate(-2deg)"><span style="font-family:Amiri;font-size:30px;color:var(--card)">بيّن</span></div>
+ <h1 style="font-size:32px">جارٍ تحليل العقد…</h1>
+ <p class="mut">قد يستغرق ذلك دقيقة أو دقيقتين. هنا نختصره للعرض.</p>
+ <div class="bar" style="width:100%" aria-hidden="true"><i id="bar"></i></div>
+ <div class="card" style="width:100%;text-align:start" id="steps">${STEPS.map((s,i)=>`<div class="st wait" data-i="${i}"><span class="s"></span><span>${s}</span></div>`).join('')}</div>
+ <p class="sm mut">لا تغلق الصفحة حتى تظهر النتائج.</p>
+ <button class="link" data-go="upload" style="color:var(--mid)">إلغاء التحليل</button>
+</section>`;
+function resultCard(k){const d={c:['var(--terra)','الإجازة السنوية','في العقد: 15 يومًا في السنة','في النظام: 21 يومًا على الأقل','مدة الإجازة السنوية في العقد أقل من الحد الأدنى في نظام العمل.','المادة 109 من نظام العمل'],n:['var(--ink)','فترة التجربة','في العقد: 90 يومًا','في النظام: 180 يومًا كحد أقصى','مدة فترة التجربة لا تتجاوز الحد الأقصى في النظام.','المادة 53 من نظام العمل'],u:['rgba(107,84,68,.45)','ساعات العمل','في العقد: قيمتان مختلفتان (8 و9 ساعات)','في النظام: 8 ساعات يوميًا أو 48 أسبوعيًا','ذكر العقد ساعات العمل بقيمتين مختلفتين، فتعذّر التحقق منها.','المادة 98 من نظام العمل']}[k];
+ return `<article class="res ${k==='c'?'c':''}" style="--a:${d[0]}">${chip(k,k==='n'?'لا يوجد تعارض ضمن نطاق الفحص':ST[k][1])}<h3 style="font-size:22px">${d[1]}</h3><p>${d[2]}</p><p class="mut">${d[3]}</p><p class="sm mut">${d[4]}</p><div class="row"><span>${d[5]}</span>${k==='c'?'<button class="link" data-sheet="1">عرض التفاصيل</button>':''}</div></article>`;}
+R.results=()=>{const guest=!S.user;return `
+<section class="stack">
+ <h1 style="font-size:34px">نتائج تحليل العقد</h1>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">${guest?'':`<span class="chip plain" style="background:var(--card)">✓ محفوظ في حسابك</span>`}<span class="sm mut">حُلِّل في 16 نوفمبر 2026</span></div>
+ ${guest?`<div class="guest"><p class="sm">أنت تستخدم بيّن كزائر، ولن تُحفظ هذه النتائج بعد إنهاء الجلسة.</p><div style="display:flex;gap:8px"><button class="btn light" data-go="login" data-after="save">تسجيل الدخول</button><button class="btn sec" id="endSession">إنهاء الجلسة</button></div></div>`:''}
+ <div class="notice">${I.info}<span>النتائج للتوضيح فقط وليست استشارة قانونية، والتنبيهات مؤشرات تستحق المراجعة.</span></div>
+ <div class="card sum stack" style="gap:10px"><span class="eyebrow">نظرة سريعة</span><h3 style="font-size:21px">ملخص العقد</h3><p>عقد عمل محدد المدة لسنتين يبدأ في 14 نوفمبر 2026، براتب شهري 9,000 ريال. فترة التجربة 90 يومًا، والإجازة السنوية 15 يومًا في السنة، وهي أقل من الحد الأدنى في نظام العمل. ولم يحدد العقد ساعات العمل بوضوح.</p>
+  <div class="chips">${chip('c','1 تعارض محتمل')}${chip('n','1 لا يوجد تعارض')}${chip('u','1 تعذّر تقييمه')}${chip('dt','2 تاريخ مهم')}</div></div>
+ <div class="card stack" style="gap:10px"><h3>تواريخ مهمة</h3>${[['نهاية فترة التجربة','12 فبراير 2027'],['انتهاء العقد','14 نوفمبر 2028']].map(([l,d])=>`<div class="date"><span class="ic">${I.cal}</span><span><span class="sm mut">${l}</span><b style="display:block;font-size:19px">${d}</b></span></div>`).join('')}<p class="sm mut">التواريخ محسوبة من تاريخ بداية العقد.</p></div>
+ <div class="card stack" style="gap:10px"><h3>المعلومات الأساسية</h3><div class="kgrid">${[['الراتب','9,000 ريال'],['تاريخ بداية العقد','14 نوفمبر 2026'],['مدة العقد','سنتان'],['فترة التجربة','90 يومًا','var(--ink)'],['الإجازة السنوية','15 يومًا','var(--terra)','c'],['ساعات العمل','غير واضح – قيم متعارضة','rgba(107,84,68,.5)']].map(([l,v,d,c])=>`<div class="kv ${c||''}" style="--d:${d||'transparent'}"><span class="l">${d?'<i></i>':''}${l}</span><b>${v}</b></div>`).join('')}</div></div>
+ <div style="margin-top:12px">${head('الفحص','نتائج الفحص مع نظام العمل','قارنّا ثلاثة شروط في عقدك بما ينص عليه النظام.')}</div>
+ ${['c','n','u'].map(resultCard).join('')}
+ <button class="btn sec" data-go="clauses">عرض بنود العقد</button>
+</section>`;};
+R.clauses=()=>{const list=CL.filter(c=>S.filter==='all'||c.st===S.filter);return `
+<section class="stack" style="gap:12px">
+ <button class="link" data-go="results" style="color:var(--mid);text-decoration:none;align-self:flex-start">→ العودة إلى النتائج</button>
+ ${head('البنود','بنود العقد بلغة واضحة','يظهر الشرح المبسط لكل بند، ويمكنك فتح نصه الأصلي متى احتجت.')}
+ <div class="chips filters" role="group" aria-label="تصفية البنود">${[['all','كل البنود (8)','plain'],['c','تعارض محتمل (1)','c'],['u','تعذّر التقييم (1)','u']].map(([k,l,c])=>`<button class="chip ${c}" data-filter="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
+ <div class="seg" role="group" aria-label="طريقة العرض"><button data-all="0" aria-pressed="${!S.showAll}">الشرح المبسط</button><button data-all="1" aria-pressed="${S.showAll}">مع النص الأصلي</button></div>
+ ${list.map(c=>{const i=CL.indexOf(c),open=S.showAll||S.open.has(i);return `<article class="clause ${c.st==='c'?'c':''}"><div class="top"><span><span class="sm mut">${c.n}</span><h3 style="font-size:20px">${c.t}</h3></span>${c.st?chip(c.st,ST[c.st][1]):''}</div>
+  <p>${c.s}</p>${c.d?`<span class="chip dt plain" style="align-self:flex-start">${I.cal} ${c.d}</span>`:''}
+  ${c.r?`<div class="reason ${c.st==='u'?'u':''}"><b style="font-weight:600">${c.st==='u'?'لماذا تعذّر التقييم؟':'لماذا قد يتعارض مع النظام؟'}</b><p class="sm">${c.r}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="sm mut">${c.a}</span>${c.st==='c'?'<button class="link" data-sheet="1">عرض التفاصيل</button>':''}</div></div>`:''}
+  ${open?`<div class="orig"><span class="sm mut">النص الأصلي</span><p>${c.o}</p></div>`:''}
+  <button class="toggle" data-clause="${i}" aria-expanded="${open}">${I.chev}${open?'إخفاء النص الأصلي':'عرض النص الأصلي'}</button></article>`;}).join('')}
+</section>`;};
+function form(kind){const reg=kind==='register';return `
+<section class="stack">
+ <button class="link" data-go="home" style="color:var(--mid);text-decoration:none;align-self:flex-start">→ العودة إلى الصفحة الرئيسية</button>
+ <h1 style="font-size:36px">${reg?'إنشاء حساب':'تسجيل الدخول'}</h1>
+ <p class="mut">${reg?'أنشئ حسابًا':'سجّل دخولك'} لحفظ نتائج عقودك والرجوع إليها.</p>
+ <form class="stack" id="authForm" novalidate>
+  ${reg?'<div class="field"><label for="fName">الاسم</label><div class="input"><input id="fName" autocomplete="name" placeholder="اكتب اسمك"></div></div>':''}
+  <div class="field"><label for="fEmail">البريد الإلكتروني</label><div class="input"><input id="fEmail" type="email" dir="ltr" autocomplete="email" placeholder="example@email.com" value="${reg?'':'noura@example.com'}"></div></div>
+  <div class="field"><label for="fPass">كلمة المرور</label><div class="input"><input id="fPass" type="password" dir="ltr" autocomplete="${reg?'new-password':'current-password'}" placeholder="••••••" value="${reg?'':'bayyin1'}"><button type="button" class="icon-btn" id="eye" aria-label="إظهار كلمة المرور" style="width:36px;height:36px">${I.eye}</button></div>${reg?'<span class="sm mut">6 أحرف على الأقل</span>':''}</div>
+  <p class="err" id="formErr" role="alert"></p>
+  <button class="btn" type="submit">${reg?'إنشاء حساب':'تسجيل الدخول'}</button>
+ </form>
+ <p style="text-align:center">${reg?'لديك حساب بالفعل؟':'ليس لديك حساب؟'} <button class="link" data-go="${reg?'login':'register'}">${reg?'تسجيل الدخول':'إنشاء حساب'}</button></p>
+ ${S.after==='save'?'':'<p class="sm mut" style="text-align:center">أو <button class="link" data-go="upload">تابع كزائر</button> وحلّل عقدك دون حساب.</p>'}
+ <div class="card sum stack" style="gap:8px"><h3 style="color:var(--card)">حسابك يحفظ النتائج، لا الملفات</h3>${['تعود إلى أي عقد من «عقودي»','تحذف أي عقد ونتائجه متى شئت'].map(x=>`<div class="list-row" style="border-color:rgba(251,246,236,.2)"><p>${x}</p></div>`).join('')}</div>
+ <p class="demo-tag">عرض توضيحي: يكفي أي بريد صحيح وكلمة مرور من 6 أحرف.</p>
+</section>`;}
+R.login=()=>form('login');R.register=()=>form('register');
+R.mine=()=>`
+<section class="stack" style="gap:12px">
+ ${head('حسابك','عقودي',S.contracts.length?'العقود التي حللتها محفوظة هنا. افتح نتائج أي عقد، أو احذفه مع نتائجه.':'هنا تظهر العقود التي تحللها وأنت مسجّل الدخول.')}
+ ${S.contracts.length?S.contracts.map(c=>`<article class="ccard"><div class="top"><span class="badge" style="grid-row:auto">${I.file}</span><span style="flex:1"><b style="font-weight:600">${esc(c.t)}</b><span class="sm mut" style="display:block">حُلِّل في ${esc(c.d)}</span></span></div>
+  <div class="chips">${chip(c.st,ST[c.st][1])}${c.dates?chip('dt',c.dates):''}</div>
+  <div class="bot"><button class="btn sec sm" data-open="${c.id}">فتح النتائج</button><button class="trash" data-del="${c.id}" aria-label="حذف ${esc(c.t)}">${I.trash}</button></div></article>`).join('')
+ :`<div class="empty"><svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><path d="M38 10H96q4 0 4 4V104q0 4-4 4H26q-4 0-4-4V26Z" fill="#FBF6EC" stroke="#3B2A20" stroke-width="1.5"/><path d="M22 26 38 10V22q0 4-4 4Z" fill="#C0583F"/><rect x="40" y="44" width="46" height="3" rx="1.5" fill="#BBD3E0"/><rect x="40" y="56" width="46" height="3" rx="1.5" fill="#D9CBB5"/><rect x="52" y="68" width="34" height="3" rx="1.5" fill="#D9CBB5"/></svg><h3>لا توجد عقود محفوظة بعد</h3><p class="mut sm">حلّل أول عقد لك، وستُحفظ نتائجه هنا تلقائيًا.</p><button class="btn" data-go="upload" style="width:auto">تحليل عقد جديد</button></div>`}
+ <p class="sm mut" style="text-align:center">نحفظ نتائج التحليل فقط، ولا نحتفظ بملفات العقود.</p>
+</section>`;
+function sheet(on){const sh=$('sheet');if(on){sh.innerHTML=`<div class="handle"></div><div style="display:flex;justify-content:space-between;align-items:center"><button class="icon-btn" data-close aria-label="إغلاق">${I.x}</button>${chip('c','تعارض محتمل')}</div>
+ <h2>الإجازة السنوية</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="kv c"><span class="l">في عقدك</span><b>15 يومًا</b></div><div class="kv" style="background:var(--card)"><span class="l">في النظام</span><b>21 يومًا على الأقل</b></div></div>
+ <b style="font-weight:600">لماذا قد يتعارض مع النظام؟</b><p class="sm mut">مدة الإجازة في عقدك أقل من الحد الأدنى في نظام العمل، الذي يمنح 21 يومًا على الأقل، و30 يومًا بعد خمس سنوات متصلة لدى صاحب العمل نفسه.</p>
+ <div class="orig"><span class="sm mut">البند الخامس كما ورد في العقد</span><p>${CL[4].o}</p></div>
+ <div class="card" style="padding:14px"><span class="sm mut">المادة 109 من نظام العمل (ملخص)</span><p class="sm">يستحق العامل إجازة سنوية لا تقل عن 21 يومًا، وتُزاد إلى 30 يومًا بعد خمس سنوات متصلة، وتكون مدفوعة الأجر.</p></div>
+ <div class="notice" style="background:none;padding:0">${I.info}<span>هذا التنبيه مؤشر يستحق المراجعة، وليس حكمًا قانونيًا.</span></div>
+ <button class="btn sec" data-close>إغلاق</button>`;sh.classList.add('on');$('scrim').classList.add('on');setTimeout(()=>sh.querySelector('[data-close]').focus(),50);}
+ else{sh.classList.remove('on');}}
+function dialog(id){const d=$('dialog');if(id==null){d.classList.remove('on');return;}const c=S.contracts.find(x=>x.id===id);S.deleteId=id;
+ d.innerHTML=`<span class="badge" style="background:var(--terraL);border-radius:50%;width:56px;height:56px;color:var(--terra);grid-row:auto">${I.trash}</span><h3 id="dlgTitle">حذف هذا العقد؟</h3><p class="sm mut">سيُحذف «${esc(c.t)}» وكل نتائج تحليله نهائيًا.</p><div style="display:flex;gap:10px;width:100%"><button class="btn danger" id="confirmDel">حذف العقد</button><button class="btn sec" data-close>إلغاء</button></div>`;
+ d.classList.add('on');$('scrim').classList.add('on');d.querySelector('[data-close]').focus();}
+function drawer(on){const d=$('drawer');if(on){const items=[['home','الصفحة الرئيسية'],['upload','تحليل عقد جديد']].concat(S.user?[['mine','عقودي'],['logout','تسجيل الخروج']]:[['login','تسجيل الدخول'],['register','إنشاء حساب']]);
+ d.innerHTML=`<button class="icon-btn" data-close aria-label="إغلاق القائمة" style="border:0;align-self:flex-end">${I.x}</button>${S.user?`<p class="mut sm" style="padding:6px 4px">مرحبًا، ${esc(S.user.name)}</p>`:''}${items.map(([k,l])=>`<button data-nav="${k}">${l}</button>`).join('')}<p class="demo-tag" style="margin-top:auto">عرض تفاعلي بعقد نموذجي</p>`;
+ d.classList.add('on');$('scrim').classList.add('on');}else d.classList.remove('on');}
+function closeAll(){sheet(false);dialog(null);drawer(false);$('scrim').classList.remove('on');}
+function render(){hdr();V.innerHTML=`<div class="view">${R[S.view]()}</div>`;bind();}
+function setFile(f){S.uploadError=null;if(f&&!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){S.file=null;S.uploadError='هذا الملف ليس بصيغة PDF. ارفع ملف PDF نصيًا باللغة العربية.';}else if(f){S.file={name:f.name,size:Math.max(1,Math.round(f.size/1024))+' كيلوبايت'};}render();}
+function bind(){
+ if(S.view==='upload'){const inp=$('fileIn'),drop=$('drop');inp.onchange=()=>setFile(inp.files[0]);
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over');};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');setFile(e.dataTransfer.files[0]);};
+  if($('useSample'))$('useSample').onclick=()=>{S.uploadError=null;S.file={name:'employment-contract.pdf',size:'245 كيلوبايت'};render();};
+  if($('rmFile'))$('rmFile').onclick=()=>{S.file=null;render();};
+  $('start').onclick=()=>go('analyzing');}
+ if(S.view==='analyzing'){const rows=[...document.querySelectorAll('.st')];rows.forEach((r,i)=>{timers.push(setTimeout(()=>{rows.forEach((x,j)=>{x.className='st '+(j<i?'done':j===i?'act':'wait');x.querySelector('.s').innerHTML=j<i?I.check:j===i?I.load:'';});$('bar').style.width=((i+.5)/rows.length*100)+'%';},i*900));});
+  timers.push(setTimeout(()=>{S.file=null;if(S.user){addContract();}go('results');},rows.length*900+300));}
+ if(S.view==='results'&&$('endSession'))$('endSession').onclick=()=>{go('home');toast('انتهت الجلسة وحُذفت نتائج الزائر.');};
+ const f=$('authForm');if(f){$('eye').onclick=()=>{const p=$('fPass');const show=p.type==='password';p.type=show?'text':'password';$('eye').setAttribute('aria-label',show?'إخفاء كلمة المرور':'إظهار كلمة المرور');};
+  f.onsubmit=e=>{e.preventDefault();const em=$('fEmail').value.trim(),pw=$('fPass').value,nm=$('fName')?$('fName').value.trim():'';const err=$('formErr');
+   if(S.view==='register'&&!nm){err.textContent='اكتب اسمك.';return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='اكتب بريدًا إلكترونيًا صحيحًا.';return;}if(pw.length<6){err.textContent='كلمة المرور 6 أحرف على الأقل.';return;}
+   S.user={name:nm||(em.startsWith('noura')?'نورة':em.split('@')[0])};const after=S.after;S.after=null;
+   if(after==='save'){addContract();go('results');toast('تم حفظ النتائج في حسابك.');}else{go('mine');toast(S.view==='register'?'تم إنشاء حسابك.':'مرحبًا بعودتك.');}};}
+}
+function addContract(){if(!S.contracts.some(c=>c.isNew)){S.contracts.unshift({id:Date.now(),t:'عقد عمل · محلل بيانات (جديد)',d:'اليوم',st:'c',dates:'تاريخان مهمان',isNew:true});}}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]');if(!t)return;
+ if(t.id==='menuBtn')return drawer(true);
+ if(t.id==='brand')return go('home');
+ if(t.hasAttribute('data-close'))return closeAll();
+ if(t.dataset.nav){closeAll();const k=t.dataset.nav;if(k==='logout'){S.user=null;go('home');toast('سجّلت الخروج.');}else go(k);return;}
+ if(t.dataset.go){closeAll();const a=t.dataset.after;go(t.dataset.go,a?{after:a}:{after:t.dataset.go==='login'||t.dataset.go==='register'?S.after:null});return;}
+ if(t.dataset.sheet)return sheet(true);
+ if(t.dataset.filter){S.filter=t.dataset.filter;render();return;}
+ if(t.dataset.all){S.showAll=t.dataset.all==='1';if(!S.showAll)S.open.clear();render();return;}
+ if(t.dataset.clause){const i=+t.dataset.clause;if(S.showAll){S.showAll=false;CL.forEach((_,j)=>S.open.add(j));}S.open.has(i)?S.open.delete(i):S.open.add(i);render();return;}
+ if(t.dataset.open)return go('results');
+ if(t.dataset.del)return dialog(+t.dataset.del);
+ if(t.id==='confirmDel'){const i=S.contracts.findIndex(c=>c.id===S.deleteId);const [rm]=S.contracts.splice(i,1);closeAll();render();toast('حُذف العقد ونتائجه.',()=>{S.contracts.splice(i,0,rm);render();});return;}
+});
+$('scrim').onclick=closeAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+render();
+}
+</script>
+</body>
+</html>
